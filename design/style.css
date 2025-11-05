@@ -1,0 +1,134 @@
+*,
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: inherit;
+  background-color: rgb(240, 240, 226);
+}
+
+#root {
+  display: block;
+  width: 50rem;
+  justify-content: center;
+  margin: auto;
+}
+
+#city-selector-area {
+  margin-top: 5rem;
+  background-color: rgb(99, 184, 216);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+h1,
+h1 + p {
+  background-color: rgb(99, 184, 216);
+}
+
+input {
+  border-color: blue;
+  padding: 0.1rem;
+  width: 12rem;
+}
+
+#searching-result {
+  outline: 4px solid rgb(99, 184, 216);
+  border-radius: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin-top: 1rem;
+  overflow: scroll;
+  overflow-x: hidden;
+  overflow-y: auto;
+  max-height: 450px;
+  scrollbar-width: thin;
+  scrollbar-color: gray transparent;
+}
+
+.personsCard {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 2rem 1rem;
+  width: 300px;
+  border-bottom: 2px solid rgb(199, 198, 198);
+}
+
+.personsCard:last-child {
+  margin-bottom: 2rem;
+}
+
+img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  border-radius: 100%;
+}
+
+form {
+  outline: 4px solid rgb(99, 184, 216);
+  border-radius: 10px;
+  padding: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+form label {
+  position: relative;
+  padding-left: 25px;
+  cursor: pointer;
+  user-select: none;
+  font-family: Arial, sans-serif;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+form input[type="checkbox"] {
+  outline:;
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+form label::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #63b8d8;
+  border-radius: 4px;
+  background-color: white;
+  transition: all 0.2s;
+}
+
+form input[type="checkbox"]:checked + label::before {
+  background-color: #63b8d8;
+  border-color: #63b8d8;
+}
+
+form label::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+form input[type="checkbox"]:checked + label::after {
+  opacity: 1;
+}
